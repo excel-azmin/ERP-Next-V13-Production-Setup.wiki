@@ -233,9 +233,11 @@ It will take long time to restore the backup keep patient and wait until databas
 
 ```
 bench --site etlerp.arcapps.org migrate --skip-failing
-``
+```
 
-Now brows the site with your main ERP credentials.
+It will also take long time to migrate the database keep patient and wait until database migration successfully completed.
+
+Once **Backup Restore & Migration** are completed then brows the site with your main ERP credentials.
 
 # Restore RMA-Server
 
