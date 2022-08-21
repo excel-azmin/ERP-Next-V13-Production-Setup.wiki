@@ -209,12 +209,6 @@ Now, the site name should be already included while installing frappe-bench stac
 
 Before getting started, on python container terminal, on bench directory, run this
 
-**Give Permission**
-
-```
-cd frappe-bench
-chown -R frappe:frappe sites
-```
 
 **Restore** `mariadb` Database for ERPNext
 
@@ -234,6 +228,12 @@ bench --site etlerp.arcapps.org --force restore 20211215_060004-erp_excelbd_com-
 ```
 
 It will take long time to restore the backup keep patient and wait until database restore successfully completed.
+
+**Migrate Database**
+
+```
+bench --site etlerp.arcapps.org migrate --skip-failing
+``
 
 Now brows the site with your main ERP credentials.
 
