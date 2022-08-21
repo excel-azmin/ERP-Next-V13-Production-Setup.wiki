@@ -3,7 +3,7 @@ version: "3.7"
 
 services:
   backend:
-    image: frappe/erpnext-worker:${VERSION:?No image version set}
+    image: registry.gitlab.com/castlecraft/excel_erpnext/excel-erpnext-worker:${ERPNEXT_VERSION?Variable ERPNEXT_VERSION not set}
     deploy:
       restart_policy:
         condition: on-failure
@@ -15,7 +15,7 @@ services:
       - bench-network
 
   frontend:
-    image: frappe/erpnext-nginx:${VERSION}
+    image: registry.gitlab.com/castlecraft/excel_erpnext/excel-erpnext-nginx:${ERPNEXT_VERSION?Variable ERPNEXT_VERSION not set}
     deploy:
       restart_policy:
         condition: on-failure
@@ -50,7 +50,7 @@ services:
       - traefik-public
 
   queue-default:
-    image: frappe/erpnext-worker:${VERSION}
+    image: registry.gitlab.com/castlecraft/excel_erpnext/excel-erpnext-worker:${ERPNEXT_VERSION?Variable ERPNEXT_VERSION not set}
     deploy:
       restart_policy:
         condition: on-failure
@@ -66,7 +66,7 @@ services:
       - bench-network
 
   queue-long:
-    image: frappe/erpnext-worker:${VERSION}
+    image: registry.gitlab.com/castlecraft/excel_erpnext/excel-erpnext-worker:${ERPNEXT_VERSION?Variable ERPNEXT_VERSION not set}
     deploy:
       restart_policy:
         condition: on-failure
@@ -82,7 +82,7 @@ services:
       - bench-network
 
   queue-short:
-    image: frappe/erpnext-worker:${VERSION}
+    image: registry.gitlab.com/castlecraft/excel_erpnext/excel-erpnext-worker:${ERPNEXT_VERSION?Variable ERPNEXT_VERSION not set}
     deploy:
       restart_policy:
         condition: on-failure
@@ -98,7 +98,7 @@ services:
       - bench-network
 
   redis-cache:
-    image: redis:6.2-alpine
+    image: redis:latest
     deploy:
       restart_policy:
         condition: on-failure
@@ -108,7 +108,7 @@ services:
       - bench-network
 
   redis-queue:
-    image: redis:6.2-alpine
+    image: redis:latest
     deploy:
       restart_policy:
         condition: on-failure
@@ -118,7 +118,7 @@ services:
       - bench-network
 
   redis-socketio:
-    image: redis:6.2-alpine
+    image: redis:latest
     deploy:
       restart_policy:
         condition: on-failure
@@ -128,7 +128,8 @@ services:
       - bench-network
 
   scheduler:
-    image: frappe/erpnext-worker:${VERSION}
+    image: registry.gitlab.com/castlecraft/excel_erpnext/excel-erpnext-worker:${ERPNEXT_VERSION?Variable ERPNEXT_VERSION not set}
+
     deploy:
       restart_policy:
         condition: on-failure
@@ -142,7 +143,7 @@ services:
       - bench-network
 
   websocket:
-    image: frappe/frappe-socketio:${FRAPPE_VERSION:?No frappe image version set}
+    image: frappe/frappe-socketio:v13.0.0
     deploy:
       restart_policy:
         condition: on-failure
@@ -186,8 +187,8 @@ services:
   #       cp -fR /usr/share/nginx/html/assets /data;
   #       touch /data/sites/.build;
   #   volumes:
-  #     - assets:/data/assets:rw
-  #     - sites:/data/sites:rw
+  #     - assets-vol:/data/assets:rw
+  #     - sites-vol:/data/sites:rw
 
 volumes:
   assets:
