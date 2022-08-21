@@ -72,41 +72,10 @@ docker stack ps portainer
 
 Stacks > Add Stacks > `mariadb`
 
-```
-version: "3.7"
-
-services:
-  db:
-    image: mariadb:10.6
-    healthcheck:
-      test: mysqladmin ping -h localhost --password=${DB_PASSWORD}
-      interval: 1s
-      retries: 15
-    command:
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_unicode_ci
-      - --skip-character-set-client-handshake
-      - --skip-innodb-read-only-compressed
-    environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?No db password set}
-    volumes:
-      - db-data:/var/lib/mysql
-    networks:
-      - mariadb-network
-
-volumes:
-  db-data:
-
-networks:
-  mariadb-network:
-    name: mariadb-network
-    attachable: true
-
-# Note: set DB_PASSWORD
-```
-
+Add mariadb configuration from [mariadb.yaml](https://github.com/excel-azmin/ERP-Next-V13-Production-Setup/wiki/mariadb.yaml)
 
 **Deploy ERP Next v13**
 
 Stacks > Add Stacks > `erpnext-v13`
 
+Add erpnext configuration from [erpnext-v13.yaml](https://github.com/excel-azmin/ERP-Next-V13-Production-Setup/wiki/erpnext-v13.yaml)
