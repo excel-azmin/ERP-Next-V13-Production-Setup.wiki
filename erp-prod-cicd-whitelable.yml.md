@@ -1,3 +1,4 @@
+```
 version: "3.7"
 
 services:
@@ -173,3 +174,4 @@ networks:
     external: true
 
 # Note: set ERPNEXT_VERSION = version-13,  SITES = `dev13.arcapps.org`
+```
