@@ -210,5 +210,5 @@ networks:
     name: traefik-public
     external: true
 
-# Note: set VERSION, FRAPPE_VERSION and SITES
+# Note: set ERPNEXT_VERSION=version-13, SITES
 ```
